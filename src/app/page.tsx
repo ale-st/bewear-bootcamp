@@ -1,12 +1,13 @@
 import { desc } from "drizzle-orm";
 import Image from "next/image";
 
+import BrandsList from "@/components/common/brands-list";
 import CategorySelector from "@/components/common/category-selector";
+import Footer from "@/components/common/Footer";
 import { Header } from "@/components/common/header";
 import ProductList from "@/components/common/product-list";
 import { db } from "@/db";
 import { productTable } from "@/db/schema";
-import Footer from "@/components/common/Footer";
 
 const Home = async () => {
   const products = await db.query.productTable.findMany({
@@ -36,6 +37,8 @@ const Home = async () => {
             className="h-auto w-full"
           />
         </div>
+
+        <BrandsList />
 
         <ProductList products={products} title="Mais vendidos" />
 
