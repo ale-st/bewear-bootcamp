@@ -1,8 +1,9 @@
 import { MinusIcon, PlusIcon, TrashIcon } from "lucide-react";
 import Image from "next/image";
 
-import { Button } from "../ui/button";
 import { formatCentsToBrl } from "@/helpers/money";
+
+import { Button } from "../ui/button";
 interface CartItemProps {
   id: string;
   productName: string;
