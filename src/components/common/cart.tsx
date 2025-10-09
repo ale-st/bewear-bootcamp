@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Divide, ShoppingBasketIcon } from "lucide-react";
-import Image from "next/image";
+import { ShoppingBasketIcon } from "lucide-react";
 
 import { getCart } from "@/actions/get-cart";
 import { formatCentsToBrl } from "@/helpers/money";
@@ -43,6 +42,7 @@ export const Cart = () => {
                     key={item.id}
                     id={item.id}
                     productName={item.productVariant.product.name}
+                    productVariantId={item.productVariant.id}
                     productVariantName={item.productVariant.name}
                     productVariantImageUrl={item.productVariant.imageUrl}
                     productVariantPriceInCents={
