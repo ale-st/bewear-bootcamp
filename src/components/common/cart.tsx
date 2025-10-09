@@ -3,9 +3,11 @@ import { Divide, ShoppingBasketIcon } from "lucide-react";
 import Image from "next/image";
 
 import { getCart } from "@/actions/get-cart";
+import { formatCentsToBrl } from "@/helpers/money";
 
 import { Button } from "../ui/button";
 import { ScrollArea } from "../ui/scroll-area";
+import { Separator } from "../ui/separator";
 import {
   Sheet,
   SheetContent,
@@ -14,8 +16,6 @@ import {
   SheetTrigger,
 } from "../ui/sheet";
 import CartItem from "./cart-item";
-import { Separator } from "../ui/separator";
-import { formatCentsToBrl } from "@/helpers/money";
 
 export const Cart = () => {
   const { data: cart, isPending: cartIsLoading } = useQuery({
