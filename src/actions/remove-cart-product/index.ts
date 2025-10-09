@@ -42,12 +42,12 @@ export const removeProductFromCart = async (
       cart: true,
     },
   });
-  const cartDoesntBelongToUser = cartItem?.cart.userId !== session.user.id;
-  if (cartDoesntBelongToUser) {
-    throw new Error("Unauthorized");
-  }
   if (!cartItem) {
     throw new Error("Product variant not found in cart");
   }
-  db.delete(cartItemTable).where(eq(cartItemTable.id, cartItem.id));
+  const cartDoesntBelongToUser = cartItem.cart.userId !== session.user.id;
+  if (cartDoesntBelongToUser) {
+    throw new Error("Unauthorized");
+  }
+  await db.delete(cartItemTable).where(eq(cartItemTable.id, cartItem.id));
 };
